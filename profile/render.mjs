@@ -173,12 +173,34 @@ function credentials(){
 }
 function link(name){return [630,100,logo(name,28,26,48)+txt(98,61,name,26,t.text)+txt(594,60,'↗',26,t.accent,'text-anchor="end"')];}
 function footer(){let b=txt(30,43,'$ git push origin main',26,t.text);for(let i=0;i<80;i++)b+=group(rect(30+i*15.2,66,13,12,t.levels[1+i%4],2),Math.floor(i/2));b+=group(txt(30,118,'Everything up-to-date',22,t.accent),50);return [1280,144,b];}
+const cardVersions = new Map();
 async function save(id,[w,h,body],alt){
  // Embed a per-card subset; fall back to the complete local font if subsetting fails.
  let embedded='';
  if(font){let bytes=font;try{const chars=[...new Set((body.match(/<text[^>]*>([\s\S]*?)<\/text>/g)??[]).map(s=>s.replace(/<[^>]+>/g,'')).join('')+'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 &;#→↗…—')].join('');bytes=await subsetFont(font,chars,{targetFormat:'woff2'});}catch{}embedded=`@font-face{font-family:JetBrains;src:url(data:font/woff2;base64,${bytes.toString('base64')}) format('woff2');}`;}
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${esc(alt)}</title><style>${embedded}text{font-family:JetBrains,'Courier New',monospace}.pop,.glow,.flip,.drop{transform-box:fill-box;transform-origin:center;animation:appear 12s ease-in-out infinite}.glow{animation-name:glow}.flip{animation-name:flip}.drop{animation-name:drop}@keyframes appear{0%,100%{opacity:.18}14%,82%{opacity:1}94%{opacity:.18}}@keyframes glow{0%,100%{opacity:.12}15%,82%{opacity:1}94%{opacity:.12}}@keyframes flip{0%,100%{opacity:.12;transform:scaleX(.1)}15%,82%{opacity:1;transform:scaleX(1)}94%{opacity:.12;transform:scaleX(.1)}}@keyframes drop{0%,100%{opacity:.1;transform:translateY(-12px)}15%,82%{opacity:1;transform:translateY(0)}94%{opacity:.1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.pop,.glow,.flip,.drop{animation:none!important;opacity:1!important;transform:none!important}}</style>${rect(1,1,w-2,h-2,t.bg,12,`stroke="${t.border}" stroke-width="2"`)}${body}</svg>`;
  await fs.writeFile(path.join(out,id+'-'+mode+'.svg'),svg);
+  if (["stats", "languages", "streak"].includes(id)) {
+    const base = id + "-" + mode;
+    const digest = createHash("sha256")
+      .update(svg).digest("hex").slice(0, 12);
+
+    const versioned = base + "-" + digest + ".svg";
+
+    await fs.writeFile(path.join(out, versioned), svg);
+    cardVersions.set(base, versioned);
+
+    for (const old of await fs.readdir(out)) {
+      if (
+        old.startsWith(base + "-") &&
+        old.endsWith(".svg") &&
+        old !== versioned
+      ) {
+        await fs.unlink(path.join(out, old));
+      }
+    }
+  }
+
 }
 await fs.mkdir(out,{recursive:true});
 let mode;
@@ -207,7 +229,25 @@ const entries=[
  [{id:'github',url:config.links.github,alt:'GitHub'},{id:'linkedin',url:config.links.linkedin,alt:'LinkedIn'}],
  [{id:'footer',alt:'Git push terminal'}]
 ];
-function picture(e,width){const base='profile/cards/'+e.id;const p=`<picture><source media="(prefers-color-scheme: dark)" srcset="${base}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${base}-light.svg"><img alt="${esc(e.alt)}" src="${base}-dark.svg" width="${width}"></picture>`;return e.url?`<a href="${esc(e.url)}">${p}</a>`:p;}
+function picture(e, width) {
+  const getPath = mode =>
+    "profile/cards/" +
+    (cardVersions.get(e.id + "-" + mode) ||
+     e.id + "-" + mode + ".svg");
+
+  const dark = getPath("dark");
+  const light = getPath("light");
+
+  const p = '<picture>' +
+    '<source media="(prefers-color-scheme: dark)" srcset="' + dark + '">' +
+    '<source media="(prefers-color-scheme: light)" srcset="' + light + '">' +
+    '<img alt="' + esc(e.alt) + '" src="' + dark + '" width="' + width + '">' +
+    '</picture>';
+
+  return e.url
+    ? '<a href="' + esc(e.url) + '">' + p + '</a>'
+    : p;
+}
 const readme=entries.map(row=>'<p align="center">'+row.map(e=>picture(e,row.length===1?'100%':'49%')).join(' ')+'</p>').join('\n\n')+'\n';
 await fs.writeFile(path.join(root,'README.md'),readme);
 const preview=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Profile card preview</title><style>body{margin:0;font:15px system-ui;background:#0d1117;color:#e6edf3}header{position:sticky;top:0;background:inherit;padding:14px;text-align:center;z-index:2}button{font:inherit;margin:0 5px;padding:7px 14px;border:1px solid #777;border-radius:5px;cursor:pointer}main{max-width:896px;margin:12px auto;padding:10px}.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1;min-width:0}.row img{display:block;width:100%;height:auto}body.light{background:#fff;color:#24292f}@media(max-width:540px){.row{flex-wrap:wrap}.row>*{min-width:100%}}</style></head><body><header><button onclick="setMode('dark')">Dark</button><button onclick="setMode('light')">Light</button><button onclick="document.querySelectorAll('img').forEach(i=>{i.src=i.src.split('?')[0]+'?r='+Date.now()})">Replay animations</button></header><main>${entries.map(row=>`<div class="row">${row.map(e=>{const img=`<img data-id="${e.id}" src="profile/cards/${e.id}-dark.svg" alt="${esc(e.alt)}">`;return e.url?`<a href="${esc(e.url)}">${img}</a>`:img;}).join('')}</div>`).join('')}</main><script>function setMode(m){document.body.classList.toggle('light',m==='light');document.querySelectorAll('img').forEach(i=>i.src='profile/cards/'+i.dataset.id+'-'+m+'.svg')}</script></body></html>`;
