@@ -1,0 +1,95 @@
+
+{
+  "username": "iamabhinav27",
+  "name": "Abhinav Kumar Singh",
+  "displayName": "ABHINAV",
+  "role": "Computer Science Undergraduate | AI/ML | Backend Engineering",
+  "location": "India",
+  "theme": "crimson",
+  "about": [
+    {
+      "message": "Building Never Watch Movie",
+      "date": "Present"
+    },
+    {
+      "message": "Exploring AWS Cloud Computing",
+      "date": "Present"
+    },
+    {
+      "message": "Developed RailSync reservation system",
+      "date": "2026"
+    },
+    {
+      "message": "Research internship in Explainable AI",
+      "date": "2026"
+    },
+    {
+      "message": "Started Computer Science at SRM University-AP",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    "Python",
+    "Java",
+    "C",
+    "C++",
+    "JavaScript",
+    "HTML",
+    "React",
+    "FastAPI",
+    "PyTorch",
+    "Scikit-learn",
+    "MongoDB",
+    "MySQL",
+    "SQLite",
+    "AWS",
+    "Linux",
+    "Git",
+    "GitHub"
+  ],
+  "projects": [
+    {
+      "name": "Never Watch Movie",
+      "url": "https://github.com/iamabhinav27/Never-Watch-Movie",
+      "description": "AI-powered hybrid movie recommendation and interactive graph exploration.",
+      "language": "Python",
+      "tags": ["Machine Learning", "FastAPI", "React"]
+    },
+    {
+      "name": "RailSync",
+      "url": "https://github.com/iamabhinav27/RailSync",
+      "description": "Multithreaded railway reservation management system.",
+      "language": "Java",
+      "tags": ["JavaFX", "JDBC", "SQLite"]
+    },
+    {
+      "name": "ByteForge",
+      "url": "https://github.com/iamabhinav27/ByteForge",
+      "description": "Visual x86-64 assembler and native executable generator.",
+      "tags": ["Assembly", "Visualization"]
+    },
+    {
+      "name": "GreenHive",
+      "url": "https://github.com/iamabhinav27/Compost-Connector",
+      "description": "Sustainable waste management and compost matching platform.",
+      "tags": ["Sustainability", "Python", "MySQL"]
+    }
+  ],
+  "research": {
+    "title": "Conformal-Calibrated Ensemble Framework with SHAP-Guided Explainability for Hyperthyroidism Prediction",
+    "status": "Manuscript in preparation"
+  },
+  "certifications": [
+    "MongoDB Certified Associate Developer",
+    "Advanced Java Concepts - Edureka"
+  ],
+  "achievements": [
+    "1st Place - Code Blind Hunt Hackathon",
+    "300+ LeetCode Problems Solved",
+    "150+ CodeChef Problems Solved"
+  ],
+  "links": {
+    "github": "https://github.com/iamabhinav27",
+    "linkedin": "https://www.linkedin.com/in/abhinav-kumar-singh-a26080322/"
+  }
+}
