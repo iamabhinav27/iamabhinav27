@@ -1,4 +1,3 @@
-
 {
   "username": "iamabhinav27",
   "name": "Abhinav Kumar Singh",
@@ -8,8 +7,16 @@
   "theme": "crimson",
   "about": [
     {
-      "message": "Building Never Watch Movie",
-      "date": "Present"
+      "message": "Deployed Never Watch Movie on Railway",
+      "date": "2026"
+    },
+    {
+      "message": "Launched IPC Nexus Web Edition v0.6.0",
+      "date": "2026"
+    },
+    {
+      "message": "7 merged upstream IPC pull requests",
+      "date": "2026"
     },
     {
       "message": "Exploring AWS Cloud Computing",
@@ -45,15 +52,28 @@
     "AWS",
     "Linux",
     "Git",
-    "GitHub"
+    "GitHub",
+    "TypeScript",
+    "Docker",
+    "ONNX Runtime",
+    "Railway"
   ],
   "projects": [
     {
       "name": "Never Watch Movie",
       "url": "https://github.com/iamabhinav27/Never-Watch-Movie",
-      "description": "AI-powered hybrid movie recommendation and interactive graph exploration.",
-      "language": "Python",
-      "tags": ["Machine Learning", "FastAPI", "React"]
+      "description": "7,219 indexed movies; hybrid recommender, graph explorer and ONNX-powered Nebula AI.",
+      "language": "Python | Deployed on Railway",
+      "tags": ["React", "FastAPI", "ONNX Runtime", "Docker"],
+      "website": "https://never-watch-movie-production.up.railway.app/"
+    },
+    {
+      "name": "IPC Nexus",
+      "url": "https://github.com/iamabhinav27/IPC-Nexus",
+      "website": "https://ipc-nexus-production.up.railway.app/",
+      "description": "6 OS labs: real IPC, deadlock recovery, benchmarking and synchronization.",
+      "language": "Python | Deployed on Railway",
+      "tags": ["React", "FastAPI", "Multiprocessing", "67 tests passed"]
     },
     {
       "name": "RailSync",

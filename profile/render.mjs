@@ -101,8 +101,8 @@ function about(){
   config.about.forEach((item,i)=>{const y=110+i*58;b+=group(rect(40,y-15,16,16,t.accent,3)+txt(78,y,hash(item.message),20,t.muted)+txt(200,y,(i===0?'[HEAD → main]  ':'')+item.message,23)+txt(1252,y,item.date,18,t.muted,'text-anchor="end"'),i*8);});
   return [1280,h,b];
 }
-const iconMap={'Python':'siPython','Java':'siOpenjdk','C':'siC','C++':'siCplusplus','JavaScript':'siJavascript','HTML':'siHtml5','React':'siReact','FastAPI':'siFastapi','PyTorch':'siPytorch','Scikit-learn':'siScikitlearn','MongoDB':'siMongodb','MySQL':'siMysql','SQLite':'siSqlite','AWS':'siAmazonwebservices','Linux':'siLinux','Git':'siGit','GitHub':'siGithub','LinkedIn':'siLinkedin'};
-function logo(name,x,y,size=46){const icon=icons[iconMap[name]];if(icon){const color=['GitHub','Java','Linux'].includes(name)?t.text:'#'+icon.hex;return `<g transform="translate(${x} ${y}) scale(${size/24})"><path fill="${color}" d="${icon.path}"/></g>`;}return txt(x+size/2,y+size*.7,name==='AWS'?'aws':name==='LinkedIn'?'in':name==='Java'?'J':name.slice(0,3),size*.45,t.accent,'text-anchor="middle"');}
+const iconMap={'Python':'siPython','Java':'siOpenjdk','C':'siC','C++':'siCplusplus','JavaScript':'siJavascript','HTML':'siHtml5','React':'siReact','FastAPI':'siFastapi','PyTorch':'siPytorch','Scikit-learn':'siScikitlearn','MongoDB':'siMongodb','MySQL':'siMysql','SQLite':'siSqlite','AWS':'siAmazonwebservices','Linux':'siLinux','Git':'siGit','GitHub':'siGithub','LinkedIn':'siLinkedin','TypeScript':'siTypescript','Docker':'siDocker','ONNX Runtime':'siOnnx','Railway':'siRailway'};
+function logo(name,x,y,size=46){const icon=icons[iconMap[name]];if(icon){const color=['GitHub','Java','Linux','Railway'].includes(name)?t.text:'#'+icon.hex;return `<g transform="translate(${x} ${y}) scale(${size/24})"><path fill="${color}" d="${icon.path}"/></g>`;}return txt(x+size/2,y+size*.7,name==='AWS'?'aws':name==='LinkedIn'?'in':name==='Java'?'J':name.slice(0,3),size*.45,t.accent,'text-anchor="middle"');}
 function stack(){
   let b=label('technology stack','Languages • frameworks • databases • tools');
   const cols=6,tw=194,th=113;
@@ -224,7 +224,7 @@ const entries=[
  [{id:'stack',alt:'Technology stack'}],
  [{id:'stats',alt:(isSample?'Sample ':'')+'GitHub statistics'},{id:'languages',alt:(isSample?'Sample ':'')+'Language distribution'}],
  [{id:'streak',alt:(isSample?'Sample ':'')+'Contribution calendar'}],
- ...Array.from({length:Math.ceil(config.projects.length/2)},(_,i)=>config.projects.slice(i*2,i*2+2).map((p,j)=>({id:'project-'+(i*2+j+1),url:p.url,alt:p.name+' — '+p.description}))),
+ ...Array.from({length:Math.ceil(config.projects.length/2)},(_,i)=>config.projects.slice(i*2,i*2+2).map((p,j)=>({id:'project-'+(i*2+j+1),url:p.url,website:p.website,name:p.name,alt:p.name+' — '+p.description}))),
  [{id:'credentials',alt:'Research, certifications and achievements'}],
  [{id:'github',url:config.links.github,alt:'GitHub'},{id:'linkedin',url:config.links.linkedin,alt:'LinkedIn'}],
  [{id:'footer',alt:'Git push terminal'}]
@@ -248,8 +248,14 @@ function picture(e, width) {
     ? '<a href="' + esc(e.url) + '">' + p + '</a>'
     : p;
 }
-const readme=entries.map(row=>'<p align="center">'+row.map(e=>picture(e,row.length===1?'100%':'49%')).join(' ')+'</p>').join('\n\n')+'\n';
+const projectRow = row => row.every(e => e.id.startsWith('project-'));
+const websiteLinks = row => row.filter(e=>e.website).map(e=>'<a href="'+esc(e.website)+'">'+esc(e.name)+' · Live Website ↗</a>').join(' &nbsp; | &nbsp; ');
+const readme=entries.map(row=>{
+  const cards='<p align="center">'+row.map(e=>picture(e,row.length===1&&!projectRow(row)?'100%':'49%')).join(' ')+'</p>';
+  const links=websiteLinks(row);
+  return cards+(links?'\n<p align="center">'+links+'</p>':'');
+}).join('\n\n')+'\n';
 await fs.writeFile(path.join(root,'README.md'),readme);
-const preview=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Profile card preview</title><style>body{margin:0;font:15px system-ui;background:#0d1117;color:#e6edf3}header{position:sticky;top:0;background:inherit;padding:14px;text-align:center;z-index:2}button{font:inherit;margin:0 5px;padding:7px 14px;border:1px solid #777;border-radius:5px;cursor:pointer}main{max-width:896px;margin:12px auto;padding:10px}.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1;min-width:0}.row img{display:block;width:100%;height:auto}body.light{background:#fff;color:#24292f}@media(max-width:540px){.row{flex-wrap:wrap}.row>*{min-width:100%}}</style></head><body><header><button onclick="setMode('dark')">Dark</button><button onclick="setMode('light')">Light</button><button onclick="document.querySelectorAll('img').forEach(i=>{i.src=i.src.split('?')[0]+'?r='+Date.now()})">Replay animations</button></header><main>${entries.map(row=>`<div class="row">${row.map(e=>{const img=`<img data-id="${e.id}" src="profile/cards/${e.id}-dark.svg" alt="${esc(e.alt)}">`;return e.url?`<a href="${esc(e.url)}">${img}</a>`:img;}).join('')}</div>`).join('')}</main><script>function setMode(m){document.body.classList.toggle('light',m==='light');document.querySelectorAll('img').forEach(i=>i.src='profile/cards/'+i.dataset.id+'-'+m+'.svg')}</script></body></html>`;
+const preview=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Profile card preview</title><style>body{margin:0;font:15px system-ui;background:#0d1117;color:#e6edf3}header{position:sticky;top:0;background:inherit;padding:14px;text-align:center;z-index:2}button{font:inherit;margin:0 5px;padding:7px 14px;border:1px solid #777;border-radius:5px;cursor:pointer}main{max-width:896px;margin:12px auto;padding:10px}.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1;min-width:0}.row img{display:block;width:100%;height:auto}.row.single-project{justify-content:center}.row.single-project>*{flex:0 1 49%}.project-links{text-align:center;margin:0 0 8px}.project-links a{color:inherit;text-underline-offset:3px}body.light{background:#fff;color:#24292f}@media(max-width:540px){.row{flex-wrap:wrap}.row>*{min-width:100%}.row.single-project>*{flex-basis:100%}}</style></head><body><header><button onclick="setMode('dark')">Dark</button><button onclick="setMode('light')">Light</button><button onclick="document.querySelectorAll('img').forEach(i=>{i.src=i.src.split('?')[0]+'?r='+Date.now()})">Replay animations</button></header><main>${entries.map(row=>`<div class="row${projectRow(row)&&row.length===1?' single-project':''}">${row.map(e=>{const img=`<img data-id="${e.id}" src="profile/cards/${e.id}-dark.svg" alt="${esc(e.alt)}">`;return e.url?`<a href="${esc(e.url)}">${img}</a>`:img;}).join('')}</div>${websiteLinks(row)?'<div class="project-links">'+websiteLinks(row)+'</div>':''}`).join('')}</main><script>function setMode(m){document.body.classList.toggle('light',m==='light');document.querySelectorAll('img').forEach(i=>i.src='profile/cards/'+i.dataset.id+'-'+m+'.svg')}</script></body></html>`;
 await fs.writeFile(path.join(root,'preview.html'),preview);
 console.log('Rendered both themes and generated README.md and preview.html.');
