@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="Abhinav Kumar Singh — Computer Science Undergraduate | AI/ML | Backend Engineering" src="profile/cards/header-dark.svg" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg"><img alt="Abhinav Kumar Singh — Computer Science Undergraduate | AI/ML | Cloud | Backend Engineering" src="profile/cards/header-dark.svg" width="100%"></picture></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg"><img alt="About and milestones" src="profile/cards/about-dark.svg" width="100%"></picture></p>
 
